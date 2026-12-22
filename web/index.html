@@ -3,7 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Dominó Clássico</title>
+<title>Dominó Clássico — Jogue Dominó Online Grátis em Duplas</title>
+<meta name="description" content="Jogue dominó online grátis em duplas 2 contra 2, com amigos ou procurando partida. Cadastro com foto, ranking por elos de Bronze a Mestre, bordas por temporada e modo offline. Sem anúncios e sem compras no jogo.">
+<meta name="keywords" content="dominó online, jogar dominó, dominó grátis, dominó em duplas, dominó 2x2, dominó brasileiro, jogo de dominó, dominó clássico">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://domino-classico-production.up.railway.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dominó Clássico">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dominó Clássico — Jogue Dominó Online Grátis em Duplas">
+<meta property="og:description" content="Dominó brasileiro em duplas 2 contra 2, online e grátis: jogue com amigos, procure partida, suba de Bronze a Mestre e colecione bordas por temporada.">
+<meta property="og:url" content="https://domino-classico-production.up.railway.app/">
+<meta property="og:image" content="https://domino-classico-production.up.railway.app/icons/icon-512.png">
+<meta property="og:image:alt" content="Ícone do Dominó Clássico">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dominó Clássico — Jogue Dominó Online Grátis em Duplas">
+<meta name="twitter:description" content="Jogue dominó online grátis em duplas 2 contra 2, com ranking de Bronze a Mestre e modo offline.">
+<meta name="twitter:image" content="https://domino-classico-production.up.railway.app/icons/icon-512.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Dominó Clássico","url":"https://domino-classico-production.up.railway.app/","description":"Jogo de dominó brasileiro online e grátis em duplas 2 contra 2, com cadastro, foto, ranking por elos de Bronze a Mestre, bordas por temporada e modo offline.","inLanguage":"pt-BR","applicationCategory":"GameApplication","operatingSystem":"Web, Android, iOS","genre":"Jogo de tabuleiro","playMode":["MultiPlayer","CoOp"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL","availability":"https://schema.org/InStock"},"image":"https://domino-classico-production.up.railway.app/icons/icon-512.png"}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -820,6 +839,231 @@
     85% { opacity:1; }
     100% { transform:translateY(110%) rotate(640deg); opacity:0; }
   }
+
+  /* ---------- Lobby e fila: clube preto e dourado ----------
+     Pedido do Rafael: "o lobby deveria ser mais caprichado e a fila
+     de espera também, maioria dos jogos o lobby chama bastante
+     atenção". Mesma identidade da mesa (preto + dourado + marfim),
+     arte original, animações só com transform/opacity. Os espaços
+     naturais para um futuro anúncio são o rodapé do lobby e a área
+     de informações da espera — hoje são só layout, sem anúncio,
+     sem SDK e sem placeholder visível. */
+  #telaInicial, #telaOnline, #telaProcura, #telaEspera {
+    background:
+      radial-gradient(80% 46% at 50% -6%, rgba(212,175,55,.20), transparent 62%),
+      radial-gradient(60% 40% at 88% 108%, rgba(212,175,55,.10), transparent 65%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px),
+      radial-gradient(125% 90% at 50% 24%, #262626 0%, #111111 54%, #050505 100%);
+    box-shadow:inset 0 0 0 1px rgba(212,175,55,.5),
+               inset 0 0 90px rgba(0,0,0,.8), 0 10px 30px rgba(0,0,0,.6);
+  }
+  .lobby { flex:1; overflow-y:auto; width:100%; max-width:1180px; margin:0 auto;
+    padding:calc(18px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom)); }
+  .lobby-grade { display:grid; gap:16px; grid-template-columns:1fr;
+    grid-template-areas:"heroi" "jogador" "acoes" "mestre"; }
+  .lobby-heroi { grid-area:heroi; text-align:center; display:flex;
+    flex-direction:column; align-items:center; gap:10px; padding-top:6px; }
+  .lobby-heroi .marca { transform:scale(1.35); margin:14px 0 16px; }
+  .lobby-heroi .marca .peca { animation:marcaFlutua 3.6s ease-in-out infinite; }
+  .lobby-heroi .marca .peca.deitada { animation:marcaFlutua2 3.6s ease-in-out infinite; }
+  @keyframes marcaFlutua { 0%,100% { transform:translateY(0) rotate(-3deg); }
+    50% { transform:translateY(-6px) rotate(-1deg); } }
+  @keyframes marcaFlutua2 { 0%,100% { transform:rotate(-7deg) translateY(0); }
+    50% { transform:rotate(-5deg) translateY(-4px); } }
+  .lobby-heroi h1 { font-size:clamp(38px, 9vw, 58px); margin:0; line-height:1.05;
+    background:linear-gradient(180deg, #fff8dc, var(--ouro-claro) 52%, var(--ouro) 78%, #8a6d1c);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.65)); }
+  .lobby-heroi h1::after { content:""; display:block; width:min(240px,60%); height:2px;
+    margin:14px auto 0;
+    background:linear-gradient(90deg, transparent, var(--ouro), transparent); }
+  .lobby-chamada { color:var(--tinta-suave); font-size:15.5px; line-height:1.55;
+    margin:0; max-width:520px; }
+  .lobby-chamada strong { color:var(--ouro-claro); }
+  .lobby-temporada { display:inline-flex; align-items:center; gap:8px;
+    background:rgba(0,0,0,.55); border:1px solid rgba(212,175,55,.55);
+    color:var(--ouro-claro); border-radius:999px; padding:7px 16px;
+    font-size:13px; font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.45); }
+  .lobby-temporada .ponto-vivo { width:9px; height:9px; border-radius:50%;
+    background:#4ade80; box-shadow:0 0 10px rgba(74,222,128,.9);
+    animation:procuraPulso 1.8s ease-in-out infinite; }
+  .lobby-heroi .abas { max-width:460px; }
+  .lobby-cartao { position:relative; border-radius:22px; padding:20px;
+    background:linear-gradient(180deg, rgba(38,38,38,.92), rgba(10,10,10,.94));
+    border:1.5px solid rgba(212,175,55,.55);
+    box-shadow:0 16px 34px rgba(0,0,0,.55),
+               inset 0 1px 0 rgba(242,214,124,.22),
+               inset 0 0 44px rgba(0,0,0,.5); }
+  .lobby-jogador { grid-area:jogador; display:flex; gap:16px; align-items:center; }
+  .lobby-jogador .moldura { width:104px; }
+  .lobby-jogador-info { flex:1; min-width:0; display:flex; flex-direction:column;
+    gap:7px; align-items:flex-start; }
+  .lobby-nome { font-family:var(--serifada); font-size:25px; font-weight:700;
+    color:var(--tinta); line-height:1.15; overflow:hidden; text-overflow:ellipsis;
+    white-space:nowrap; max-width:100%; }
+  .lobby-jogador .nivel-badge { font-size:15px; padding:6px 16px;
+    background:rgba(0,0,0,.55); border-color:var(--nivel-cor, var(--ouro));
+    color:var(--nivel-claro, var(--ouro-claro)); }
+  .lobby-jogador .progresso-divisao { width:100%; max-width:300px; }
+  .lobby-stats { display:flex; gap:8px; flex-wrap:wrap; }
+  .lobby-stat { background:rgba(0,0,0,.5); border:1px solid rgba(212,175,55,.4);
+    border-radius:12px; padding:6px 12px; font-size:12.5px; color:var(--tinta-suave); }
+  .lobby-stat strong { color:var(--ouro-claro); font-size:15px; }
+  .lobby-conta-botoes { display:flex; gap:8px; flex-wrap:wrap; width:100%; }
+  .lobby-conta-botoes button { flex:1 1 auto; padding:12px 14px; border-radius:14px; }
+  .lobby-acoes { grid-area:acoes; display:flex; flex-direction:column; gap:12px; }
+  #btnProcurarLobby { padding:22px 18px; border-radius:20px; font-size:23px;
+    letter-spacing:.01em; position:relative; overflow:hidden;
+    box-shadow:0 14px 30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,243,176,.5),
+               inset 0 1px 0 rgba(255,255,255,.85); }
+  #btnProcurarLobby small { display:block; font-size:13.5px; font-weight:700;
+    opacity:.82; margin-top:5px; letter-spacing:0; }
+  #btnProcurarLobby::after { content:""; position:absolute; top:0; bottom:0; width:46%;
+    left:-60%; transform:skewX(-18deg);
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+    animation:brilhoBotao 3.4s ease-in-out infinite; pointer-events:none; }
+  @keyframes brilhoBotao { 0%,55% { transform:translateX(0) skewX(-18deg); opacity:0; }
+    68% { opacity:1; } 88%,100% { transform:translateX(360%) skewX(-18deg); opacity:0; } }
+  .lobby-dupla { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .lobby-dupla button { padding:18px 10px; font-size:16.5px; border-radius:18px; }
+  .lobby-dupla button small { display:block; font-size:12px; font-weight:600;
+    opacity:.75; margin-top:4px; }
+  .lobby-offline-nivel { display:flex; align-items:center; gap:10px;
+    background:rgba(0,0,0,.45); border:1px solid rgba(212,175,55,.35);
+    border-radius:16px; padding:10px 14px; }
+  .lobby-offline-nivel label { font-size:12px; text-transform:uppercase;
+    letter-spacing:.1em; color:var(--ouro-claro); font-weight:700; flex:1; }
+  .lobby-offline-nivel select { width:auto; padding:9px 12px; }
+  .lobby-atalhos { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .lobby-atalhos button { padding:16px 6px; border-radius:18px; font-size:15px;
+    background:linear-gradient(180deg, rgba(48,48,48,.95), rgba(16,16,16,.95));
+    color:var(--ouro-claro); border-color:rgba(212,175,55,.55);
+    box-shadow:0 10px 22px rgba(0,0,0,.5), inset 0 1px 0 rgba(242,214,124,.25); }
+  .lobby-atalhos button small { display:block; font-size:11.5px; font-weight:600;
+    color:var(--tinta-suave); margin-top:4px; }
+  .lobby-mestre { grid-area:mestre; }
+  .lobby-mestre h2 { margin:0 0 4px; font-size:22px; color:#f5d0fe;
+    display:flex; align-items:center; gap:10px; }
+  .lobby-mestre .sub-mestre { color:var(--tinta-suave); font-size:13.5px;
+    margin:0 0 12px; line-height:1.45; }
+  .lobby-mestre-lista { display:flex; flex-direction:column; gap:8px; }
+  .lobby-mestre-linha { display:flex; align-items:center; gap:11px;
+    background:rgba(0,0,0,.5); border:1px solid rgba(212,175,55,.32);
+    border-radius:16px; padding:7px 14px 7px 9px; }
+  .lobby-mestre-linha.primeiro { border-color:rgba(240,171,252,.8);
+    background:linear-gradient(90deg, rgba(192,38,211,.28), rgba(0,0,0,.5) 70%);
+    box-shadow:0 0 20px rgba(192,38,211,.35); }
+  .lobby-mestre-linha .moldura { width:52px; }
+  .lobby-mestre-pos { font-family:var(--serifada); font-size:19px; font-weight:700;
+    color:var(--ouro-claro); min-width:32px; text-align:center; }
+  .lobby-mestre-info { flex:1; min-width:0; }
+  .lobby-mestre-nome { font-weight:800; font-size:15.5px; overflow:hidden;
+    text-overflow:ellipsis; white-space:nowrap; }
+  .lobby-mestre-detalhe { font-size:12.5px; color:var(--tinta-suave); }
+  .lobby-mestre-vazio { text-align:center; color:var(--tinta-suave);
+    font-size:14.5px; line-height:1.55; padding:14px 8px 6px; }
+  .lobby-mestre-vazio .moldura { width:92px; filter:grayscale(.45) opacity(.75); }
+  .lobby-mestre #btnRanking { width:100%; margin-top:14px; padding:14px;
+    border-radius:16px; font-size:15.5px; }
+  .lobby-rodape { display:flex; align-items:center; justify-content:center;
+    gap:14px; flex-wrap:wrap; margin-top:18px; color:var(--tinta-suave);
+    font-size:12.5px; }
+  .lobby-rodape button { padding:8px 14px; font-size:13px; border-radius:999px;
+    background:rgba(0,0,0,.5); color:var(--ouro-claro);
+    border-color:rgba(212,175,55,.45); box-shadow:none; }
+  @media (min-width:900px) and (min-height:600px) {
+    .lobby { padding-top:26px; }
+    .lobby-grade { grid-template-columns:1.15fr .85fr;
+      grid-template-areas:"heroi jogador" "acoes mestre"; align-items:start; }
+    .lobby-heroi { padding-top:14px; }
+    .lobby-jogador { flex-direction:column; text-align:center; padding:26px 22px; }
+    .lobby-jogador .moldura { width:150px; }
+    .lobby-jogador-info { align-items:center; width:100%; }
+    .lobby-stats { justify-content:center; }
+    #btnProcurarLobby { font-size:27px; padding:26px 20px; }
+  }
+  @media (max-width:480px) {
+    .lobby { padding-left:12px; padding-right:12px; }
+    .lobby-jogador { padding:16px; gap:12px; }
+    .lobby-jogador .moldura { width:84px; }
+    .lobby-nome { font-size:21px; }
+    .lobby-dupla button { font-size:15px; padding:15px 6px; }
+    .lobby-atalhos button { font-size:13.5px; padding:13px 4px; }
+  }
+  /* Fila de espera: mesa com os 4 lugares se preenchendo */
+  .fila-centro { max-width:680px; gap:16px; }
+  .fila-mensagem { font-size:16px; color:var(--tinta); margin:0; line-height:1.5;
+    min-height:1.5em; }
+  .fila-mensagem strong { color:var(--ouro-claro); }
+  .fila-mesa { position:relative; width:min(440px, 94vw); aspect-ratio:1/1;
+    margin:2px auto; border-radius:28px;
+    background:
+      radial-gradient(72% 72% at 50% 50%, rgba(242,214,124,.14), transparent 68%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px),
+      radial-gradient(95% 95% at 50% 42%, #292929 0%, #141414 58%, #070707 100%);
+    border:2px solid rgba(212,175,55,.85);
+    box-shadow:inset 0 0 0 2px #000, inset 0 0 0 4px rgba(212,175,55,.42),
+               inset 0 0 70px rgba(0,0,0,.78), 0 16px 36px rgba(0,0,0,.65); }
+  .fila-mesa::before { content:""; position:absolute; left:50%; top:50%;
+    width:38%; height:38%; pointer-events:none;
+    transform:translate(-50%,-50%) rotate(45deg);
+    border:1.5px solid rgba(212,175,55,.18); border-radius:16px;
+    box-shadow:inset 0 0 0 7px rgba(212,175,55,.05); }
+  .fila-centro-mesa { position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%); display:flex; flex-direction:column;
+    align-items:center; gap:2px; z-index:2; }
+  .fila-centro-mesa .marca { transform:scale(.92); margin:0 0 12px; }
+  .fila-centro-mesa .marca .peca { animation:marcaFlutua 2.8s ease-in-out infinite; }
+  .fila-centro-mesa .marca .peca.deitada { animation:marcaFlutua2 2.8s ease-in-out infinite; }
+  .fila-centro-mesa .procura-contagem { font-size:40px; text-shadow:0 3px 8px rgba(0,0,0,.7); }
+  .fila-centro-mesa .fila-tempo { font-size:13.5px; font-weight:700;
+    color:var(--ouro-claro); background:rgba(0,0,0,.6);
+    border:1px solid rgba(212,175,55,.5); border-radius:999px; padding:3px 14px; }
+  .fila-lugar { position:absolute; z-index:3; width:118px; max-width:34%;
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    text-align:center; padding:8px 4px 7px; border-radius:18px;
+    background:rgba(0,0,0,.58); border:1.5px dashed rgba(212,175,55,.45);
+    transition:transform .35s ease, opacity .35s ease; }
+  .fila-lugar .moldura { width:56px; }
+  .fila-lugar.pos-topo { top:10px; left:50%; transform:translateX(-50%); }
+  .fila-lugar.pos-baixo { bottom:10px; left:50%; transform:translateX(-50%); }
+  .fila-lugar.pos-esq { left:10px; top:50%; transform:translateY(-50%); }
+  .fila-lugar.pos-dir { right:10px; top:50%; transform:translateY(-50%); }
+  .fila-lugar.ocupado { border-style:solid; border-color:var(--ouro);
+    box-shadow:0 0 0 1px rgba(212,175,55,.4), 0 10px 22px rgba(0,0,0,.55),
+               inset 0 1px 0 rgba(242,214,124,.25);
+    animation:lugarEntra .55s cubic-bezier(.2,1.4,.4,1) both; }
+  .fila-lugar.eu { border-color:var(--ouro-claro);
+    box-shadow:0 0 0 2px rgba(242,214,124,.65), 0 0 24px rgba(212,175,55,.45),
+               0 10px 22px rgba(0,0,0,.55); }
+  .fila-lugar.vazio { opacity:.72; animation:lugarEspera 2.2s ease-in-out infinite; }
+  @keyframes lugarEntra { from { opacity:0; } to { opacity:1; } }
+  @keyframes lugarEspera { 0%,100% { opacity:.55; } 50% { opacity:.9; } }
+  .fila-lugar-nome { font-weight:800; font-size:13.5px; max-width:100%;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .fila-lugar-elo { font-size:11px; color:var(--ouro-claro); font-weight:700; }
+  .fila-lugar-espera { font-size:11.5px; color:var(--tinta-suave); line-height:1.35; }
+  .fila-lugar .verso { width:22px; height:38px; margin:6px 0 4px; }
+  .fila-info { width:100%; display:flex; flex-direction:column; gap:10px; }
+  .fila-regra { background:rgba(0,0,0,.52); border:1px solid rgba(212,175,55,.45);
+    border-radius:18px; padding:14px 16px; font-size:14px; line-height:1.55;
+    color:var(--tinta-suave); }
+  .fila-regra strong { color:var(--ouro-claro); }
+  .fila-elos { display:flex; gap:7px; justify-content:center; flex-wrap:wrap;
+    margin-top:10px; }
+  .fila-elo-chip { font-size:12.5px; font-weight:800; border-radius:999px;
+    padding:5px 13px; border:1.5px solid var(--nivel-cor, rgba(212,175,55,.5));
+    color:var(--nivel-claro, var(--ouro-claro)); background:rgba(0,0,0,.55); }
+  .fila-elo-chip.meu { background:linear-gradient(180deg,
+      color-mix(in srgb, var(--nivel-cor) 55%, #000), rgba(0,0,0,.65));
+    box-shadow:0 0 14px -2px var(--nivel-cor); }
+  #btnCancelarProcura { padding:16px; font-size:16.5px; border-radius:16px; }
+  @media (max-width:480px) {
+    .fila-lugar { width:102px; padding:6px 3px 5px; }
+    .fila-lugar .moldura { width:46px; }
+    .fila-lugar-nome { font-size:12px; }
+    .fila-centro-mesa .procura-contagem { font-size:34px; }
+  }
   @media (max-width:380px) {
     body { padding:6px; }
     .tela { height:calc(100dvh - 12px); border-radius:16px; }
@@ -999,41 +1243,78 @@
 </head>
 <body>
 
-<!-- ============ TELA INICIAL ============ -->
+<!-- ============ LOBBY (TELA INICIAL) ============ -->
 <section class="tela ativa" id="telaInicial">
-  <div class="centro">
-    <div class="marca" aria-hidden="true"><span class="peca"></span><span class="peca deitada"></span></div>
-    <h1>Dominó Clássico</h1>
-    <p class="sub">Dominó em <strong>duplas, 2 contra 2</strong> — quem fizer
-       <strong>4 pontos</strong> leva a partida. Bater nas duas pontas ou de bucha vale
-       <strong>2 pontos</strong>! E vencer sem deixar o adversário pontuar é <strong>lambreta!</strong></p>
-    <p class="sub" id="versaoApp" style="margin:-6px 0 0;font-size:12px;opacity:.75">versão 1.2.0</p>
-    <button id="btnSom" aria-pressed="true">♪ Som ligado</button>
-    <nav class="abas" aria-label="Navegação principal">
-      <button class="aba-ativa" id="abaInicio" aria-current="page">Jogar</button>
-      <button class="aba-destaque" id="abaRanking">Ranking</button>
-      <button id="abaPerfil">Perfil</button>
-    </nav>
-    <div class="grupo">
-      <button class="grande primario" id="btnOnline">ONLINE — duplas com amigos</button>
-      <button class="grande" id="btnOffline">OFFLINE — contra o computador</button>
-      <button class="grande" id="btnRanking">Ranking — Melhores do Mestre</button>
+  <div class="lobby">
+    <div class="lobby-grade">
+      <div class="lobby-heroi">
+        <div class="marca" aria-hidden="true"><span class="peca"></span><span class="peca deitada"></span></div>
+        <h1>Dominó Clássico</h1>
+        <p class="lobby-chamada">O clube do dominó brasileiro em <strong>duplas, 2 contra 2</strong>:
+           quem fizer <strong>4 pontos</strong> leva a partida, bater nas duas pontas ou de bucha
+           vale <strong>2 pontos</strong> — e vencer sem o adversário pontuar é <strong>lambreta!</strong></p>
+        <div class="lobby-temporada" id="lobbyTemporada"><span class="ponto-vivo" aria-hidden="true"></span><span>Temporada 1 no ar · suba de Bronze a Mestre</span></div>
+        <nav class="abas" aria-label="Navegação principal">
+          <button class="aba-ativa" id="abaInicio" aria-current="page">Jogar</button>
+          <button class="aba-destaque" id="abaRanking">Ranking</button>
+          <button id="abaPerfil">Perfil</button>
+        </nav>
+      </div>
+
+      <div class="lobby-cartao lobby-jogador" id="lobbyJogador">
+        <div id="lobbyAvatar" aria-hidden="true"></div>
+        <div class="lobby-jogador-info">
+          <div class="lobby-nome" id="lobbyNome">Bem-vindo ao clube</div>
+          <div class="nivel-badge" id="lobbyNivel">Bronze 3 · 0 pontos</div>
+          <div class="progresso-divisao" id="lobbyProgressoDivisao" role="progressbar"
+               aria-label="Progresso na divisão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="trilho"><div class="preenchimento" id="lobbyProgressoPreenchimento"></div></div>
+            <div class="legenda"><span>0</span><span id="lobbyProgressoLegenda">0 / 100 pontos</span><span>100</span></div>
+          </div>
+          <div class="lobby-stats" id="lobbyStats" hidden></div>
+          <p class="sub" id="statusConta" style="margin:0;font-size:13.5px">Você não está conectado. Faça cadastro para jogar online, ter perfil e entrar no ranking.</p>
+          <div class="lobby-conta-botoes">
+            <button class="primario" id="btnCriarConta">Criar conta</button>
+            <button id="btnEntrarConta">Entrar</button>
+            <button id="btnPerfil">Meu perfil e minhas bordas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lobby-acoes">
+        <button class="primario" id="btnProcurarLobby">🔎 Procurar partida
+          <small>Online em duplas · o jogo junta 4 jogadores do seu elo</small></button>
+        <div class="lobby-dupla">
+          <button id="btnOnline">Jogar com amigos<small>sala com código, sem restrição de elo</small></button>
+          <button id="btnOffline">Offline<small>treino contra o computador</small></button>
+        </div>
+        <div class="lobby-offline-nivel">
+          <label for="nivelInicial">Nível do computador (offline)</label>
+          <select id="nivelInicial">
+            <option value="facil">Fácil</option>
+            <option value="normal" selected>Normal</option>
+            <option value="esperto">Esperto</option>
+          </select>
+        </div>
+        <div class="lobby-atalhos">
+          <button id="btnLobbyRanking">🏆 Ranking<small>Melhores do Mestre</small></button>
+          <button id="btnRegrasInicial">Como jogar<small>regras do dominó</small></button>
+          <button id="btnLobbyBordas">Bordas<small>kits dos elos</small></button>
+        </div>
+      </div>
+
+      <div class="lobby-cartao lobby-mestre">
+        <h2>👑 Melhores do Mestre</h2>
+        <p class="sub-mestre" id="lobbyMestreSub">Os craques da temporada no elo mais alto.
+           Suba de divisão, chegue ao Mestre e apareça aqui.</p>
+        <div class="lobby-mestre-lista" id="lobbyMestreLista"></div>
+        <button id="btnRanking">Ver o ranking completo</button>
+      </div>
     </div>
-    <div class="grupo" id="areaConta">
-      <p class="sub" id="statusConta" style="margin:0">Você não está conectado. Faça cadastro para jogar online, ter perfil e entrar no ranking.</p>
-      <button class="grande" id="btnCriarConta">Criar conta</button>
-      <button class="grande" id="btnEntrarConta">Entrar</button>
-      <button class="grande" id="btnPerfil">Meu perfil e minhas bordas</button>
-    </div>
-    <div class="grupo">
-      <label for="nivelInicial">Nível dos jogadores do computador (offline)</label>
-      <select id="nivelInicial">
-        <option value="facil">Fácil</option>
-        <option value="normal" selected>Normal</option>
-        <option value="esperto">Esperto</option>
-      </select>
-      <button id="btnRegrasInicial">Como jogar</button>
-      <button id="btnServidor">Servidor online — endereço</button>
+    <div class="lobby-rodape">
+      <button id="btnSom" aria-pressed="true">♪ Som ligado</button>
+      <span id="versaoApp">versão 1.5.1</span>
+      <button id="btnServidor">Servidor online — endereço (avançado)</button>
     </div>
   </div>
 </section>
@@ -1044,7 +1325,8 @@
     <h1>Servidor online</h1>
     <p class="sub">É <strong>um servidor só para todo mundo</strong>: quem joga pelo
        celular entra na mesma sala, com o mesmo cadastro e ranking, de quem joga
-       pelo PC. Cole aqui o endereço do servidor (o mesmo em todos os aparelhos).</p>
+       pelo PC. <strong>Você não precisa mexer aqui</strong>: o endereço oficial já
+       vem embutido no jogo. Esta tela é só uma opção avançada.</p>
     <div class="grupo">
       <label for="enderecoServidor">Endereço do servidor</label>
       <input type="url" id="enderecoServidor" placeholder="Ex.: https://domino.exemplo.com"
@@ -1104,22 +1386,33 @@
   </div>
 </section>
 
-<!-- ============ ONLINE: PROCURANDO PARTIDA ============ -->
+<!-- ============ ONLINE: PROCURANDO PARTIDA (FILA) ============ -->
 <section class="tela" id="telaProcura">
-  <div class="centro">
-    <div class="procura-icone" aria-hidden="true">♟</div>
-    <h1>Procurando jogadores…</h1>
-    <div class="procura-contagem" id="procuraContagem">1/4</div>
-    <div class="procura-pontos" id="procuraPontos" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
+  <div class="centro fila-centro">
+    <h1>Procurando partida</h1>
+    <p class="fila-mensagem" id="procuraMensagem" aria-live="polite">Procurando jogadores do seu elo…</p>
+    <div class="fila-mesa" id="filaMesa" aria-label="Mesa da procura: os 4 lugares se preenchendo">
+      <div class="fila-lugar pos-topo vazio" id="filaLugar2"></div>
+      <div class="fila-lugar pos-esq vazio" id="filaLugar1"></div>
+      <div class="fila-lugar pos-dir vazio" id="filaLugar3"></div>
+      <div class="fila-lugar pos-baixo vazio" id="filaLugar0"></div>
+      <div class="fila-centro-mesa">
+        <div class="marca" aria-hidden="true"><span class="peca"></span><span class="peca deitada"></span></div>
+        <div class="procura-contagem" id="procuraContagem">1/4</div>
+        <div class="fila-tempo" id="procuraTempo">Tempo de espera: 0s</div>
+      </div>
     </div>
-    <p class="sub" id="procuraTexto">Você entrou na fila. Assim que juntarem
-       4 jogadores, a partida começa sozinha, com as duplas equilibradas.</p>
-    <p class="sub" id="procuraElo">Na procura, você só joga com quem está no
-       seu elo ou no elo vizinho: Bronze com Bronze e Prata, Prata com
-       Bronze, Prata e Ouro, e assim por diante, até Mestre com Diamante
-       e Mestre.</p>
-    <p class="sub" id="procuraTempo">Tempo de espera: 0s</p>
+    <div class="fila-info">
+      <p class="sub" id="procuraTexto" style="margin:0">Você entrou na fila. Assim que juntarem
+         4 jogadores, a partida começa sozinha, com as duplas equilibradas.</p>
+      <div class="fila-regra">
+        <strong>Regra do elo vizinho:</strong> <span id="procuraElo">na procura, você só joga
+        com quem está no seu elo ou no elo vizinho — Bronze com Bronze e Prata, Prata com
+        Bronze, Prata e Ouro, e assim por diante, até Mestre com Diamante e Mestre.
+        Nada de computador completando: a partida só começa com 4 jogadores de verdade.</span>
+        <div class="fila-elos" id="procuraElos" aria-hidden="true"></div>
+      </div>
+    </div>
     <div class="aviso" id="avisoProcura" hidden></div>
     <div class="grupo">
       <button class="grande" id="btnCancelarProcura">Cancelar procura</button>
@@ -2586,12 +2879,15 @@ if (typeof module !== 'undefined' && module.exports) {
    com 5 buchas é revelada para todos, como prova. */
 /* UM servidor online único para celular, PC, iPhone e PWA: a mesma
    sala, o mesmo cadastro, foto, perfil e ranking para todo mundo.
-   SERVIDOR_PADRAO é o endereço oficial (preencher quando hospedar);
-   durante os testes dá para trocar na tela "Servidor online" do
-   jogo (fica salvo no aparelho) ou com ?servidor=https://... na URL.
+   SERVIDOR_PADRAO é o endereço oficial, já embutido no jogo
+   (Railway, no ar desde 22/12/2026): celular e PC entram no online
+   sem colar endereço nenhum, igual aos jogos grandes. A tela
+   "Servidor online — endereço (avançado)" continua existindo só
+   como opção avançada/teste (fica salvo no aparelho), assim como
+   ?servidor=https://... na URL.
    Se o jogo foi aberto pelo próprio servidor (PC no navegador), o
    endereço é o da própria página, sem configurar nada. */
-var SERVIDOR_PADRAO = '';
+var SERVIDOR_PADRAO = 'https://domino-classico-production.up.railway.app';
 var CONFIG_ONLINE = { servidorUrl: '', apiUrl: '', endereco: '' };
 function aplicarEnderecoServidor(endereco) {
   var base = String(endereco || '').trim().replace(/\/$/, '');
@@ -2874,14 +3170,22 @@ var ContaAPI = {
      depois de cada jogada para dar tempo de ver o que aconteceu. */
   var movimentoReduzido = false;
   try { movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  /* Ritmo calmo sem parecer travado: o computador "pensa" antes de
-     jogar (dá para acompanhar), mas depois que a pedra entra a vez
-     anda logo — nada de pausa morta com a tela parada. */
+  /* Ritmo de mesa de verdade (a esposa do Rafael achou o offline
+     muito rápido): o computador "pensa" de 2,2 a 2,8 segundos, com
+     leve variação natural, e depois que a pedra entra há uma pausa
+     para enxergar o que foi jogado e ler o anúncio antes do próximo.
+     O toque do jogador continua imediato — é calma, não lentidão. */
   var RITMO = {
-    pensar: movimentoReduzido ? 1200 : 1450,
-    aposJogada: 420,
-    aposSuaJogada: 120
+    pensarMin: movimentoReduzido ? 1900 : 2200,
+    pensarMax: movimentoReduzido ? 2400 : 2800,
+    aposJogada: 900,
+    aposPasse: 1100,
+    aposSuaJogada: 450
   };
+  function tempoPensar() {
+    return RITMO.pensarMin +
+      Math.random() * (RITMO.pensarMax - RITMO.pensarMin);
+  }
   var turnoToken = 0;           /* invalida timers de partidas encerradas */
   var ultimaMensagemJogada = ''; /* "Zé jogou [5|6]…" p/ não sumir na sua vez */
   var pedraJaAnimada = null;     /* animação de entrada roda uma vez só */
@@ -3117,6 +3421,10 @@ var ContaAPI = {
       $(t).classList.toggle('ativa', t === id);
     });
     if (id === 'telaJogo') mesaTamanho = null;
+    if (id === 'telaInicial' && typeof renderLobbyJogador === 'function') {
+      renderLobbyJogador();
+      carregarLobbyMestre();
+    }
     atualizarMusica(); /* música no menu, silêncio e efeitos na mesa */
   }
   function elPedra(pedra, orientacao, classes, opcoes) {
@@ -3659,6 +3967,7 @@ var ContaAPI = {
      pesava no WebView e travava o toque. Cada avatar é gerado uma
      vez e reaproveitado. */
   var cacheAvatar = {};
+  var contadorAvatarInstancia = 0;
   function elAvatar(nome, slugBorda, tamanho, foto, retrato) {
     var d = document.createElement('span');
     d.className = 'moldura' + (tamanho ? ' ' + tamanho : '') + ' ' + classeBorda(slugBorda);
@@ -3668,7 +3977,11 @@ var ContaAPI = {
     if (!cacheAvatar[chave])
       cacheAvatar[chave] = svgMoldura(slugBorda, inicialDoNome(nome), foto,
         tamanho === 'mesa' ? 'mesa' : tamanho !== 'mini', retrato);
-    d.innerHTML = cacheAvatar[chave];
+    /* IDs de gradiente únicos por instância: reaproveitar o mesmo
+       SVG com os mesmos IDs fazia a cópia numa tela escondida
+       (lobby) apagar as cores da cópia visível (fila/mesa). */
+    d.innerHTML = cacheAvatar[chave].replace(/mg\d+/g,
+      'mgU' + (++contadorAvatarInstancia));
     d.setAttribute('aria-hidden', 'true');
     return d;
   }
@@ -4051,7 +4364,7 @@ var ContaAPI = {
     estado.passesSeguidos++;
     som('passar');
     var pontas = pontasDaMesa(estado.mesa);
-    ultimoPasse = { jogador: quem, ate: Date.now() + 1900 };
+    ultimoPasse = { jogador: quem, ate: Date.now() + 2800 };
     ultimaMensagemJogada = 'Passe! ' +
       (quem === 0 ? 'Você passou' : nomeDe(quem) + ' passou') +
       ' a vez' + (!pontas ? ''
@@ -4066,7 +4379,7 @@ var ContaAPI = {
     setTimeout(function () {
       if (token !== turnoToken || estado.encerrada) return;
       avancar();
-    }, quem === 0 ? RITMO.aposSuaJogada : RITMO.aposJogada);
+    }, quem === 0 ? RITMO.aposSuaJogada : RITMO.aposPasse);
   }
   function avancar() {
     if (estado.encerrada) { ocupado = false; return; }
@@ -4104,7 +4417,7 @@ var ContaAPI = {
       var escolha = escolherJogada(estado, jogador, nivel);
       if (escolha) jogar(jogador, escolha.pedra, escolha.lado);
       else passar(jogador);
-    }, RITMO.pensar);
+    }, tempoPensar());
   }
   /* Aviso de divisão no fim da PARTIDA: promoção com comemoração,
      rebaixamento discreto. Online: dados do servidor em
@@ -4639,26 +4952,113 @@ var ContaAPI = {
         'ou aguarde a confirmação dele.';
     }
   }
-  var timerProcura = null, inicioProcura = 0;
+  var timerProcura = null, inicioProcura = 0, timerMensagemFila = null;
   function pararTimerProcura() {
     if (timerProcura) { clearInterval(timerProcura); timerProcura = null; }
+    if (timerMensagemFila) { clearInterval(timerMensagemFila); timerMensagemFila = null; }
   }
-  function mostrarProcura(quantidade, elo, compativeis) {
-    var q = Math.max(1, Math.min(4, quantidade || 1));
+  /* Fila caprichada: os 4 lugares ao redor da mesa se preenchem
+     conforme os jogadores entram (foto/inicial dentro da borda do
+     elo + divisão). O servidor manda a lista em msg.jogadores;
+     sem ela (servidor antigo), mostra você e lugares aguardando. */
+  function renderLugarFila(indice, jogador) {
+    var lugar = $('filaLugar' + indice);
+    if (!lugar) return;
+    var posicao = ['pos-baixo', 'pos-esq', 'pos-topo', 'pos-dir'][indice];
+    lugar.className = 'fila-lugar ' + posicao +
+      (jogador ? ' ocupado' + (jogador.eu ? ' eu' : '') : ' vazio');
+    lugar.innerHTML = '';
+    if (!jogador) {
+      var verso = document.createElement('div');
+      verso.className = 'verso'; verso.setAttribute('aria-hidden', 'true');
+      lugar.appendChild(verso);
+      var espera = document.createElement('div');
+      espera.className = 'fila-lugar-espera';
+      espera.textContent = 'Procurando jogador…';
+      lugar.appendChild(espera);
+      return;
+    }
+    var slug = jogador.bordaEquipada ||
+      (typeof jogador.pontos === 'number'
+        ? nivelInfoPorPontos(jogador.pontos).slug : 'bronze');
+    lugar.appendChild(elAvatar(jogador.nome || 'Jogador', slug, '',
+                               fotoDe(jogador, !!jogador.eu)));
+    var nome = document.createElement('div');
+    nome.className = 'fila-lugar-nome';
+    nome.textContent = (jogador.nome || 'Jogador') + (jogador.eu ? ' (você)' : '');
+    lugar.appendChild(nome);
+    var eloEl = document.createElement('div');
+    eloEl.className = 'fila-lugar-elo';
+    var progFila = progressoColocacao(jogador);
+    eloEl.textContent = progFila.emColocacao
+      ? 'Colocação: ' + progFila.jogadas + '/' + progFila.total
+      : (typeof jogador.pontos === 'number'
+          ? divisaoInfoPorPontos(jogador.pontos).rotuloComPontos
+          : (jogador.elo || ''));
+    lugar.appendChild(eloEl);
+  }
+  var MENSAGENS_FILA = [
+    'Procurando jogadores do seu elo…',
+    'Chamando a turma para a mesa…',
+    'Só cai junto quem está no seu elo ou no vizinho…',
+    'As duplas vão ser equilibradas pela divisão de cada um…',
+    'Nada de computador completando: só gente de verdade…'
+  ];
+  function mostrarProcura(quantidade, elo, compativeis, jogadores) {
+    var lista = Array.isArray(jogadores) ? jogadores.slice(0, 4) : null;
+    if (!lista || !lista.length) {
+      /* Servidor antigo ou entrada otimista: pelo menos você. */
+      lista = [{ nome: (perfilAtual && perfilAtual.nome) || 'Você',
+                 pontos: perfilAtual ? perfilAtual.pontos : null,
+                 bordaEquipada: perfilAtual ? perfilAtual.bordaEquipada : null,
+                 fotoUrl: fotoAtual(), eu: true,
+                 colocacao: perfilAtual ? perfilAtual.colocacao : null }];
+      var qOtimista = Math.max(1, Math.min(4, quantidade || 1));
+      while (lista.length < qOtimista) lista.push({ nome: 'Jogador', pontos: null });
+    }
+    /* Você sempre embaixo; os outros ocupam esquerda, cima e direita. */
+    var eu = lista.filter(function (j) { return j && j.eu; })[0] || lista[0];
+    var outros = lista.filter(function (j) { return j && j !== eu; });
+    var lugares = [eu, outros[0] || null, outros[1] || null, outros[2] || null];
+    lugares.forEach(function (jogador, i) { renderLugarFila(i, jogador); });
+    var q = Math.max(1, Math.min(4, lista.length));
     $('procuraContagem').textContent = q + '/4';
-    var pontos = $('procuraPontos').children;
-    for (var i = 0; i < pontos.length; i++)
-      pontos[i].className = i < q ? 'cheio' : '';
     $('procuraTexto').textContent = q >= 4
       ? 'Quatro jogadores! Formando as duplas equilibradas…'
       : 'Você entrou na fila. Faltam ' + (4 - q) +
         (4 - q === 1 ? ' jogador' : ' jogadores') +
         ' — assim que juntarem 4, a partida começa sozinha.';
     if (elo && compativeis && compativeis.length) {
-      $('procuraElo').textContent = 'Você é ' + elo + ': nesta procura você só ' +
+      $('procuraElo').textContent = 'você é ' + elo + ' e nesta procura só ' +
         'joga com ' + compativeis.join(', ') +
         ' (seu elo ou o vizinho). Se não houver gente compatível, ' +
-        'você continua esperando até juntar 4 ou cancelar.';
+        'você continua esperando até juntar 4 ou cancelar — ' +
+        'nada de computador completando.';
+      var chips = $('procuraElos');
+      chips.innerHTML = '';
+      compativeis.forEach(function (nomeElo) {
+        var info = NIVEIS.filter(function (n) { return n.nome === nomeElo; })[0];
+        var chip = document.createElement('span');
+        chip.className = 'fila-elo-chip' + (nomeElo === elo ? ' meu' : '') +
+          (info ? ' ' + classeBorda(info.slug) : '');
+        chip.textContent = nomeElo + (nomeElo === elo ? ' (você)' : '');
+        chips.appendChild(chip);
+      });
+    }
+    if (!timerMensagemFila) {
+      var indiceMsg = 0;
+      var girar = function () {
+        if (q >= 4) {
+          $('procuraMensagem').textContent = 'Mesa completa! Boa partida!';
+          return;
+        }
+        $('procuraMensagem').textContent = MENSAGENS_FILA[indiceMsg % MENSAGENS_FILA.length];
+        indiceMsg++;
+      };
+      girar();
+      timerMensagemFila = setInterval(girar, 4200);
+    } else if (q >= 4) {
+      $('procuraMensagem').textContent = 'Mesa completa! Boa partida!';
     }
     mostrarTela('telaProcura');
     if (!timerProcura) {
@@ -4675,7 +5075,7 @@ var ContaAPI = {
   }
   function receberDoServidor(msg) {
     if (msg.tipo === 'fila') {
-      mostrarProcura(msg.quantidade, msg.elo, msg.elosCompativeis);
+      mostrarProcura(msg.quantidade, msg.elo, msg.elosCompativeis, msg.jogadores);
     } else if (msg.tipo === 'fila_cancelada') {
       pararTimerProcura();
       mostrarTela('telaOnline');
@@ -4802,7 +5202,7 @@ var ContaAPI = {
   function tentarOnline(acao) {
     if (!ContaAPI.disponivel()) {
       avisoOnline('Configure o endereço do servidor online na tela inicial ' +
-                  '("Servidor online — endereço") para jogar com amigos.');
+                  '("Servidor online — endereço (avançado)") para jogar com amigos.');
       return;
     }
     if (!ContaAPI.token) {
@@ -4838,6 +5238,12 @@ var ContaAPI = {
     });
   }
   $('btnProcurarPartida').addEventListener('click', function () { tentarOnline('procurar'); });
+  $('btnProcurarLobby').addEventListener('click', function () { tentarOnline('procurar'); });
+  $('btnLobbyRanking').addEventListener('click', abrirRanking);
+  $('btnLobbyBordas').addEventListener('click', function () {
+    renderVitrineBordas();
+    mostrarTela('telaBordas');
+  });
   $('btnCancelarProcura').addEventListener('click', function () {
     pararTimerProcura();
     if (cliente) cliente.cancelarProcura();
@@ -4859,10 +5265,128 @@ var ContaAPI = {
   /* ---------- Conta, perfil e ranking ---------- */
   var perfilAtual = null;
   var MSG_SEM_SERVIDOR = 'O servidor online ainda não está configurado neste aparelho. ' +
-    'Na tela inicial, toque em "Servidor online — endereço" e cole o endereço do servidor ' +
-    '(o mesmo no celular e no PC). Enquanto isso, o modo offline (treino contra o ' +
+    'Na tela inicial, toque em "Servidor online — endereço (avançado)" e confira o endereço ' +
+    'do servidor. Enquanto isso, o modo offline (treino contra o ' +
     'computador) funciona completo, mas não conta para o ranking.';
   function aviso(id, texto) { var a = $(id); a.hidden = !texto; a.textContent = texto || ''; }
+  /* Lobby caprichado: seu cartão de jogador em destaque (foto na
+     borda do elo, divisão/pontos, progresso e estatísticas), a
+     temporada atual com tempo restante e os Melhores do Mestre
+     resumidos — sensação de clube vivo, sem inventar dados: sem
+     conta ou sem servidor, mostra o convite para entrar. */
+  function renderLobbyTemporada(temporada) {
+    var caixa = $('lobbyTemporada');
+    if (!caixa) return;
+    var texto = caixa.querySelector('span:last-child');
+    if (temporada && temporada.fim) {
+      var fimMs = typeof temporada.fim === 'number'
+        ? temporada.fim : Date.parse(temporada.fim);
+      texto.textContent = 'Temporada ' + (temporada.numero || 1) + ' no ar · faltam ' +
+        formatarTempoRestante(fimMs - Date.now()) + ' para a entrega das bordas';
+    } else {
+      texto.textContent = 'Temporada 1 no ar · suba de Bronze a Mestre';
+    }
+  }
+  function renderLobbyJogador() {
+    var avatar = $('lobbyAvatar');
+    if (!avatar) return;
+    var prog = perfilAtual ? progressoColocacao(perfilAtual) : null;
+    var info = divisaoInfoPorPontos(perfilAtual ? (perfilAtual.pontos || 0) : 0);
+    avatar.innerHTML = '';
+    avatar.appendChild(elAvatar(
+      perfilAtual ? perfilAtual.nome : 'Você',
+      perfilAtual ? bordaExibida(perfilAtual) : 'bronze', '', fotoAtual()));
+    $('lobbyNome').textContent = perfilAtual
+      ? perfilAtual.nome : 'Bem-vindo ao clube';
+    var badge = $('lobbyNivel');
+    badge.className = 'nivel-badge ' + classeBorda(info.slug);
+    badge.innerHTML = '';
+    badge.appendChild(elMarcasDivisao(info));
+    badge.appendChild(document.createTextNode(
+      prog && prog.emColocacao
+        ? 'Colocação: ' + prog.jogadas + '/' + prog.total + ' partidas'
+        : info.rotuloComPontos));
+    var caixaProg = $('lobbyProgressoDivisao');
+    caixaProg.className = 'progresso-divisao ' + classeBorda(info.slug);
+    caixaProg.setAttribute('aria-valuenow', String(info.progressoPercentual));
+    $('lobbyProgressoPreenchimento').style.width = info.progressoPercentual + '%';
+    $('lobbyProgressoLegenda').textContent = info.proximoRotulo
+      ? info.pontosNaDivisao + ' / 100 · faltam ' + info.faltamParaProxima +
+        ' para ' + info.proximoRotulo
+      : info.pontosNaDivisao + ' pontos no Mestre 1';
+    var stats = $('lobbyStats');
+    stats.innerHTML = '';
+    stats.hidden = !perfilAtual;
+    if (perfilAtual) {
+      [[perfilAtual.ganhas || 0, 'vitórias'],
+       [perfilAtual.lambretas || 0, 'lambretas'],
+       [perfilAtual.jogadas || 0, 'partidas']].forEach(function (par) {
+        var chip = document.createElement('span');
+        chip.className = 'lobby-stat';
+        var forte = document.createElement('strong');
+        forte.textContent = par[0];
+        chip.appendChild(forte);
+        chip.appendChild(document.createTextNode(' ' + par[1]));
+        stats.appendChild(chip);
+      });
+      renderLobbyTemporada(perfilAtual.temporada);
+    }
+  }
+  var lobbyMestreCarregadoEm = 0;
+  function renderLobbyMestre(dados) {
+    var lista = $('lobbyMestreLista');
+    if (!lista) return;
+    lista.innerHTML = '';
+    var jogadores = dados ? (dados.jogadores || []) : [];
+    var melhores = dados && dados.melhoresMestre && dados.melhoresMestre.length
+      ? ordenarRanking(dados.melhoresMestre).slice(0, 3)
+      : melhoresDoMestre(jogadores, 3);
+    if (dados && dados.temporada) renderLobbyTemporada(dados.temporada);
+    if (!melhores.length) {
+      var vazio = document.createElement('div');
+      vazio.className = 'lobby-mestre-vazio';
+      vazio.appendChild(elAvatar('Mestre', 'mestre', ''));
+      var texto = document.createElement('div');
+      texto.textContent = 'Ainda não há ninguém no Mestre nesta temporada. ' +
+        'Jogue online, suba de divisão e seja o primeiro nome aqui!';
+      vazio.appendChild(texto);
+      lista.appendChild(vazio);
+      return;
+    }
+    melhores.forEach(function (jogador, i) {
+      var linha = document.createElement('div');
+      linha.className = 'lobby-mestre-linha' + (i === 0 ? ' primeiro' : '');
+      var pos = document.createElement('div');
+      pos.className = 'lobby-mestre-pos';
+      pos.textContent = (jogador.posicao || (i + 1)) + 'º';
+      linha.appendChild(pos);
+      linha.appendChild(elAvatar(jogador.nome, 'mestre', '', fotoDe(jogador)));
+      var info = document.createElement('div');
+      info.className = 'lobby-mestre-info';
+      var nome = document.createElement('div');
+      nome.className = 'lobby-mestre-nome';
+      nome.textContent = jogador.nome;
+      info.appendChild(nome);
+      var detalhe = document.createElement('div');
+      detalhe.className = 'lobby-mestre-detalhe';
+      detalhe.textContent = divisaoInfoPorPontos(jogador.pontos || 0).rotuloComPontos +
+        ' · ' + (jogador.ganhas || 0) + ' vitórias · ' +
+        (jogador.lambretas || 0) + ' lambretas';
+      info.appendChild(detalhe);
+      linha.appendChild(info);
+      linha.appendChild(elMarcasDivisao(divisaoInfoPorPontos(jogador.pontos || 0), true));
+      lista.appendChild(linha);
+    });
+  }
+  function carregarLobbyMestre() {
+    if (!ContaAPI.disponivel()) { renderLobbyMestre(null); return; }
+    if (Date.now() - lobbyMestreCarregadoEm < 60000) return;
+    lobbyMestreCarregadoEm = Date.now();
+    ContaAPI.ranking({ limite: 100 }).then(function (dados) {
+      renderLobbyMestre(Array.isArray(dados)
+        ? { temporada: null, jogadores: dados } : dados);
+    }).catch(function () { renderLobbyMestre(null); });
+  }
   function atualizarStatusConta() {
     var progStatus = perfilAtual ? progressoColocacao(perfilAtual) : null;
     $('statusConta').textContent = perfilAtual
@@ -4873,6 +5397,7 @@ var ContaAPI = {
       : 'Você não está conectado. Faça cadastro para jogar online, ter perfil e entrar no ranking.';
     $('btnCriarConta').hidden = !!perfilAtual;
     $('btnEntrarConta').hidden = !!perfilAtual;
+    renderLobbyJogador();
   }
   /* ---------- Foto do jogador ----------
      O jogador escolhe uma foto da galeria, recorta/centraliza aqui e
@@ -4948,6 +5473,7 @@ var ContaAPI = {
   }
   function atualizarFotoUI() {
     atualizarBotoesFoto();
+    renderLobbyJogador();
     renderFotoCadastro();
     if (perfilAtual) renderPerfil(perfilAtual);
     else {
@@ -5701,6 +6227,7 @@ var ContaAPI = {
   }
   atualizarStatusConta();
   atualizarFotoUI();
+  carregarLobbyMestre();
   restaurarSessao();
 
   window.fecharJanelaAberta = function () {

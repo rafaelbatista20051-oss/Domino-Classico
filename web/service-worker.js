@@ -1,5 +1,5 @@
 /* Dominó Clássico — cache offline da versão web/PWA. */
-const CACHE = 'domino-classico-v21';
+const CACHE = 'domino-classico-v26';
 const ARQUIVOS = [
   '.',
   'index.html',

@@ -5,6 +5,48 @@ na mesma sala de quem joga pelo PC** (e iPhone/PWA), todos com o
 mesmo cadastro, foto, perfil e ranking. É um servidor único — não
 existe "online do celular" e "online do PC" separados.
 
+## ✅ NO AR no Railway (desde 22/12/2026)
+
+- **Endereço oficial:** https://domino-classico-production.up.railway.app
+  (saúde em `/saude`; abrir o endereço no navegador já abre o jogo).
+- **Onde:** Railway, **na conta do Rafael**, região **Leste dos EUA
+  (Virgínia)**, **1 réplica** (as salas vivem na memória do processo —
+  não subir para 2 réplicas sem mudar a arquitetura).
+- **Dados:** **volume persistente montado em `/dados`** (`DATA_DIR=/dados`):
+  banco SQLite e fotos moram lá e sobrevivem a deploy/reinício.
+- **Porta:** o domínio aponta para a **porta alvo 8080**, porque é o
+  Railway quem injeta a variável `PORT` que o servidor escuta
+  (`process.env.PORT`). Não fixar porta no código.
+- **Código e deploy:** o código está no **GitHub do Rafael,
+  repositório `Domino-Classico`** (público por enquanto) e o Railway
+  faz **deploy automático a cada mudança no GitHub**, usando o
+  `Dockerfile` da raiz do projeto.
+- **Temporada 1:** começou em **22/12/2026** (primeira subida).
+- **Plano (atenção):** em 22/12/2026 o Railway estava no **plano de
+  teste de 30 dias, com R$ 5 de crédito restantes**. Quando o teste
+  acabar, é preciso **assinar o Hobby (US$ 5/mês)** para o servidor
+  não cair.
+- **O jogo já vem apontando para cá:** `SERVIDOR_PADRAO` em
+  `web/index.html` (versão 1.4.0+) é esse endereço — celular e PC
+  entram no online sem colar nada. A tela "Servidor online —
+  endereço (avançado)" é só opção avançada/teste.
+
+### Como atualizar o servidor no futuro
+
+1. Subir os arquivos novos no **GitHub** (repo `Domino-Classico`) —
+   pelo site do GitHub (upload/commit) ou por `git push`.
+2. O Railway detecta a mudança e faz o **deploy automático**
+   (acompanhar em Deployments no painel do Railway).
+3. Conferir `https://domino-classico-production.up.railway.app/saude`
+   e abrir a página inicial do jogo.
+4. Nunca apagar o volume `/dados` (é onde moram contas, ranking e
+   fotos) e manter **1 réplica**.
+
+O `Dockerfile` da raiz é o que está no GitHub: **sem `VOLUME`** (o
+Railway rejeita a instrução), **sem `HEALTHCHECK`** e **sem
+`USER node`** (o volume montado em `/dados` exige root para o
+servidor conseguir escrever nele).
+
 ## O que ele faz
 
 - **Cadastro e login** com senha guardada só em hash (scrypt) e
@@ -21,7 +63,7 @@ existe "online do celular" e "online do PC" separados.
   a borda do elo final (divisão final registrada), o elo reseta e as
   5 primeiras partidas são de colocação (base de 30% dos pontos
   finais; +40/+55/−15). Estatísticas gerais nunca resetam.
-- **Procurar partida (fila)**: botão grande no jogo; o servidor
+- **Procurar partida (fila)**: botão grande no lobby e na área online; o servidor
   junta 4 jogadores e a partida começa sozinha, sem código, com
   **duplas equilibradas pelos pontos** (1º+4º contra 2º+3º). A
   tela de procura mostra 1/4, 2/4…, tempo de espera e cancelar;
@@ -35,6 +77,10 @@ existe "online do celular" e "online do PC" separados.
   **só forma com 4 humanos**: se demorar, espera até juntar os 4
   ou cancelar — **nada de computador completando** partida online
   procurada. Vale para o ranking como qualquer partida online.
+  A mensagem `fila` manda também `jogadores` (nome, foto, pontos,
+  borda, colocação e elo de quem já entrou, só compatíveis com o
+  elo de quem recebe, sem e-mail) para a tela de espera mostrar os
+  4 lugares da mesa se preenchendo.
 - **Salas por código, duplas 2x2**, com o servidor validando TODAS as
   regras: pedra maior sai na primeira rodada, proibido fechar
   (travar) de propósito, sem passar tendo pedra, regra das
@@ -67,7 +113,9 @@ npm start
 ```
 
 Aí, no jogo (celular ou PC), toque em **"Servidor online —
-endereço"** na tela inicial e cole o endereço:
+endereço (avançado)"** na tela inicial (opção avançada/teste — no
+uso normal o endereço oficial do Railway já vem embutido) e cole o
+endereço local:
 
 - No mesmo PC: `http://localhost:3000`
 - No celular, na mesma rede Wi-Fi: `http://IP-DO-PC:3000`
@@ -111,24 +159,24 @@ pequenas (`usuarios`, `sessoes`, `bordas`, `historico`, `meta`) e a
 migração é direta. Rode **uma instância só** do servidor (as salas
 vivem na memória do processo).
 
-## Colocar no ar (hospedagem)
+## Hospedagem — histórico e alternativas
 
-O projeto já vem com `Dockerfile` na raiz e configurações prontas
-(`render.yaml`, `railway.json`, `fly.toml`). Em todas as opções o
-caminho é o mesmo:
+O servidor **já está no ar no Railway** (ver o topo deste arquivo):
+conta do Rafael, código no GitHub dele (`Domino-Classico`, público
+por enquanto), deploy automático a cada mudança no GitHub, volume
+em `/dados`, 1 réplica, Leste dos EUA (Virgínia), domínio
+`domino-classico-production.up.railway.app` com porta alvo 8080
+(`PORT` injetada pelo Railway). Em 22/12/2026 estava no plano de
+teste de 30 dias com R$ 5 restantes — depois, assinar o **Hobby
+(US$ 5/mês)** para não cair. Atualizar = subir arquivos novos no
+GitHub.
 
-1. Você cria a conta na hospedagem **no seu nome** (ninguém deve
-   criar por você).
-2. Conecta o código do projeto (upload do ZIP ou repositório Git).
-3. Cria um **volume/disco persistente** e aponta `DATA_DIR` para ele
-   (sem isso, contas e ranking somem a cada reinício).
-4. A hospedagem te dá um endereço `https://...`. Cole esse endereço
-   no jogo em **"Servidor online — endereço"** — o mesmo no celular
-   e no PC — ou peça para deixar ele fixo no jogo
-   (`SERVIDOR_PADRAO` em `web/index.html`) e recompilar.
-
-Opções pesquisadas em 22/12/2026 (preços em dólar, podem mudar —
-confira na página de cada uma antes de assinar):
+O texto abaixo é o registro das opções pesquisadas em 22/12/2026,
+caso um dia precise migrar (preços em dólar, podem mudar — confira
+na página de cada uma antes de assinar). Em todas: conta no nome do
+Rafael, volume/disco persistente com `DATA_DIR=/dados`, uma
+instância só, e o endereço novo teria que ser embutido de novo em
+`SERVIDOR_PADRAO` (`web/index.html`) com recompilação do jogo:
 
 - **Railway** (railway.com) — a mais simples para começar. Plano
   Hobby **US$ 5/mês** (viram crédito de uso), volume de até 5 GB
@@ -170,3 +218,14 @@ começo do jogo nas lojas.
   (`private/`) nunca vai para o servidor (está no `.dockerignore`).
 - Faça backup da pasta `DATA_DIR` de tempos em tempos (é onde moram
   contas, ranking e fotos).
+
+## SEO (lançamento público, 1.4.0)
+
+O servidor serve `/robots.txt` (permite indexar tudo e aponta o
+sitemap) e `/sitemap.xml` (página inicial oficial). A página do
+jogo (`web/index.html`) tem título, descrição, Open Graph/Twitter
+e JSON-LD em português. Para atualizar no Railway: subir
+`web/index.html` e `servidor/servidor.js` novos no GitHub
+(repo `Domino-Classico`) e esperar o deploy automático; depois
+cadastrar o endereço no Google Search Console e enviar o
+`sitemap.xml` (passo a passo no `README.md` da raiz).

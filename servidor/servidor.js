@@ -578,6 +578,24 @@ const TIPOS_ESTATICOS = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
   '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.css': 'text/css',
 };
+/* SEO do lançamento público: buscadores podem indexar o jogo. */
+const URL_OFICIAL = 'https://domino-classico-production.up.railway.app';
+function servirSeo(req, res, url) {
+  if (url.pathname === '/robots.txt') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=86400' });
+    return res.end('User-agent: *\nAllow: /\n\nSitemap: ' + URL_OFICIAL + '/sitemap.xml\n');
+  }
+  if (url.pathname === '/sitemap.xml') {
+    res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=86400' });
+    return res.end('<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      '  <url>\n    <loc>' + URL_OFICIAL + '/</loc>\n' +
+      '    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n');
+  }
+  return false;
+}
 function servirEstatico(req, res, url) {
   let caminho = decodeURIComponent(url.pathname);
   if (caminho === '/') caminho = '/index.html';
@@ -619,7 +637,7 @@ const servidorHttp = http.createServer((req, res) => {
       console.error('Erro na API:', e);
       if (!res.headersSent) erroJson(res, 500, 'Erro no servidor. Tente de novo.');
     });
-  } else {
+  } else if (servirSeo(req, res, url) === false) {
     servirEstatico(req, res, url);
   }
 });
@@ -944,6 +962,30 @@ function elosCompativeis(indice) {
     .filter((n, i) => Math.abs(i - indice) <= 1)
     .map((n) => n.nome);
 }
+/* Quem já está na fila, para a tela de espera caprichada mostrar os
+   lugares da mesa se preenchendo (foto/inicial na borda do elo +
+   divisão). Só entram na lista os compatíveis com o elo de quem
+   recebe (mesmo elo ou vizinho) — mostrar um Bronze para um Mestre
+   faria parecer que vão jogar juntos, e não vão. Sem e-mail nem
+   dado sensível: nome, foto, pontos e borda, como na sala. */
+function jogadoresDaFilaPara(entrada) {
+  const meuElo = eloDoUsuario(entrada.usuarioId).indice;
+  return filaProcura
+    .filter((e) => Math.abs(eloDoUsuario(e.usuarioId).indice - meuElo) <= 1)
+    .slice(0, 4)
+    .map((e) => {
+      const u = garantirTemporada(q.usuarioPorId.get(e.usuarioId));
+      if (!u) return null;
+      const perfil = perfilDoBanco(u, entrada.req);
+      return {
+        nome: perfil.nome, fotoUrl: perfil.fotoUrl, pontos: perfil.pontos,
+        bordaEquipada: perfil.bordaEquipada, colocacao: perfil.colocacao,
+        elo: eloDoUsuario(e.usuarioId).nome,
+        eu: e.usuarioId === entrada.usuarioId,
+      };
+    })
+    .filter(Boolean);
+}
 function enviarFila() {
   const agora = Date.now();
   filaProcura.forEach((entrada, indice) => {
@@ -952,6 +994,7 @@ function enviarFila() {
       esperaSegundos: Math.floor((agora - entrada.entrouEm) / 1000),
       elo: eloDoUsuario(entrada.usuarioId).nome,
       elosCompativeis: elosCompativeis(eloDoUsuario(entrada.usuarioId).indice),
+      jogadores: jogadoresDaFilaPara(entrada),
       valeRanking: true,
     });
   });
