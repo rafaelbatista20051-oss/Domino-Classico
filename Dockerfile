@@ -10,7 +10,7 @@ RUN cd servidor && npm ci --omit=dev
 COPY servidor/servidor.js ./servidor/
 COPY web ./web
 RUN mkdir -p /dados/fotos && chown -R node:node /dados /app
-USER node
+
 
 EXPOSE 3000
 
