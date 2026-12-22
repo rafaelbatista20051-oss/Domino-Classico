@@ -11,8 +11,8 @@ COPY servidor/servidor.js ./servidor/
 COPY web ./web
 RUN mkdir -p /dados/fotos && chown -R node:node /dados /app
 USER node
-VOLUME ["/dados"]
+
 EXPOSE 3000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
-  CMD wget -qO- http://127.0.0.1:${PORT}/saude || exit 1
+
+
 CMD ["node", "servidor/servidor.js"]
